@@ -1,0 +1,29 @@
+# Nome do Workflow
+name: Meu Primeiro Workflow de CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'   # Ignora pushes que alteram apenas o README.md
+  workflow_dispatch:
+
+# Jobs que o workflow executará
+jobs:
+  # Nome do job
+  meu-primeiro-job:
+    # Máquina virtual onde o job será executado
+    runs-on: ubuntu-latest
+
+    # Passos (steps) que o job executará em sequência
+    steps:
+      - name: Exibir RA e Nome
+        run: |
+          echo "RA: 1524681 - Nome: David Gilmour Souza"
+      - name: Mostra o diretório de trabalho
+        run: |
+          pwd
+      - name: Imprimir nome do repositório
+        run: |
+          echo "Nome do repositório: ${{ github.repository }}"
